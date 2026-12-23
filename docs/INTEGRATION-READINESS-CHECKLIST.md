@@ -37,7 +37,7 @@ Status legend: **✅ have** · **◐ partial** · **○ planned / gap**.
 | Item | Status | Notes |
 |---|---|---|
 | Ledger adapter / binding | ✅ | One interface, **15 chains**, tested; chain-tagged, no cross-chain collision. |
-| On-chain contracts | ◐ | Anchor + on-chain ZK verifier **live on testnets** (6 footprints); mainnet runbook ready, not deployed; independent contract audit pending. |
+| On-chain contracts | ◐ | Anchor + on-chain ZK verifier **live on testnets** (6 footprints) and on Ethereum mainnet (2026-07-08). Do not rely on `AttestationVerifier` anchors for proof-to-root binding: the stored root is unattested (AA-SA-2026-001). Independent contract audit pending. |
 | Offline verifier as a library | ○ | The eight-step verifier exists; **packaging it as a standalone Go library** (the "embed, don't depend on our server" artifact) is the recommended next build. |
 | API / documentation | ✅ | STATUS / RUNBOOK / DEMO / REVIEWER-BRIEF; live `/travel/health` + `/agent/health` endpoints; conformance vectors. |
 | Uptime / SLA | ○ | One host today; scaling model defined (stateless replicas / library) but no SLA. |

@@ -54,6 +54,10 @@ amount-over-threshold proof (amount hidden) verified on-chain; a tampered proof
 reverts. The generated verifier's signature is `verifyProof(bytes, uint256[2])`
 and it reverts on failure (no bool).
 
+> **Note added 2026-12 (AA-SA-2026-001).** "Anchors only if the proof checks out" gates the
+> anchor on a proof; it does not bind the anchored root to the proof. The root is
+> unattested. The entry above is left as written.
+
 ## Agentic ZK chain proof
 
 `ChainCircuit` (Groth16/BN254, `MaxHops=4`) proves a delegation chain valid —
