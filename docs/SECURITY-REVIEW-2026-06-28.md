@@ -73,6 +73,10 @@ the only external call is a `view` to the verifier and no value moves). On a pub
 - **Recommendation (mainnet only):** add access control or a small anti-spam fee, or
   rate-limit at the relayer. Not a testnet concern.
 
+> **Addendum 2026-12 (AA-SA-2026-001).** F2 assessed open anchoring as a spam and storage
+> concern. It did not identify that `AttestationVerifier` stores a root the proof does
+> not cover, so its anchors do not attest the root. That gap is tracked as AA-SA-2026-001.
+
 ### F3 — Shape-only address validation (Low)
 Adapters validate address *shape* (prefix, hex length, base32 alphabet, Move type
 tags) but not on-chain existence or checksums (EIP-55, StrKey, Algorand checksum).

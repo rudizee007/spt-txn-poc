@@ -1850,7 +1850,7 @@ border-radius:0 8px 8px 0;padding:11px 14px;line-height:1.55;}
 </div>
 <div style="margin-top:3rem; border-top:1px solid var(--border); padding-top:2rem;">
   <div class="section-eyebrow">Ledger-agnostic · demonstrated across chains</div>
-  <p class="section-body" style="margin-top:1rem; max-width:760px;">SPT-Txn binds an authorization to a specific transaction without depending on any chain. The binding is implemented and tested behind one Go adapter interface for twenty ledgers (a single EVM adapter serves the EVM chains), and the attestation-anchor footprint is live across seven chains (Ethereum through mainnet; Arbitrum, Starknet, Aptos, Sui, Hedera, and Solana on their test networks). <strong>Two footprints reach mainnet, and they do different things:</strong> Ethereum carries on-chain ZK verification and anchoring, and XRPL carries the complete x402 loop &mdash; authorize &rarr; settle &rarr; verify. <strong>Every other footprint is a test network.</strong> That split is deliberate rather than incidental: chains are integration targets, never dependencies, and the authorization verifies offline with no chain at all.</p>
+  <p class="section-body" style="margin-top:1rem; max-width:760px;">SPT-Txn binds an authorization to a specific transaction without depending on any chain. The binding is implemented and tested behind one Go adapter interface for twenty ledgers (a single EVM adapter serves the EVM chains), and the attestation-anchor footprint is live across seven chains (Ethereum through mainnet, where the only anchor is a proof-gated anchor with an unattested root; Arbitrum, Starknet, Aptos, Sui, Hedera, and Solana on their test networks). <strong>Two footprints reach mainnet, and they do different things:</strong> Ethereum carries on-chain ZK proof verification (the root stored beside the proof is unattested, AA-SA-2026-001), and XRPL carries the complete x402 loop &mdash; authorize &rarr; settle &rarr; verify. <strong>Every other footprint is a test network.</strong> That split is deliberate rather than incidental: chains are integration targets, never dependencies, and the authorization verifies offline with no chain at all.</p>
   <p id="anchorLive" style="margin-top:0.9rem; font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--muted);">Reading the live on-chain anchor…</p>
   <div style="margin-top:1.4rem; max-width:920px;">
     <div style="font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:1.5px; color:var(--muted); margin-bottom:0.5rem;">LAYER 1</div>
@@ -1883,18 +1883,18 @@ border-radius:0 8px 8px 0;padding:11px 14px;line-height:1.55;}
   <p style="font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:1px; color:var(--muted); margin-top:0.7rem;">transaction-binding implemented &amp; tested · one adapter interface</p>
 
   <div style="margin-top:1.8rem; border:1px solid var(--violet-m); border-radius:10px; background:rgba(123,47,190,0.08); padding:1.1rem 1.2rem;">
-    <div class="section-eyebrow" style="color:var(--violet-l);">Live · zero-knowledge verified on-chain</div>
-    <p class="section-body" style="margin-top:0.5rem; margin-bottom:0.7rem; max-width:720px;">A selective-disclosure proof (<strong>amount ≥ threshold, with the amount itself hidden</strong>) is verified on <strong>Ethereum mainnet</strong> (and on Ethereum + Arbitrum Sepolia) by a gnark Groth16 verifier (BN254), and the attestation is anchored <strong>only if the proof checks out</strong>. A tampered proof reverts and anchors nothing. Verify a predicate without revealing the data, enforced on-chain.</p>
+    <div class="section-eyebrow" style="color:var(--violet-l);">Live · zero-knowledge proof verified on-chain</div>
+    <p class="section-body" style="margin-top:0.5rem; margin-bottom:0.7rem; max-width:720px;">A selective-disclosure proof (<strong>amount ≥ threshold, with the amount itself hidden</strong>) is verified on <strong>Ethereum mainnet</strong> (and on Ethereum + Arbitrum Sepolia) by a gnark Groth16 verifier (BN254). A tampered proof reverts. Verify a predicate without revealing the data, enforced on-chain. <strong>Known limitation (<a href="/advisories/AA-SA-2026-001.txt" style="color:var(--violet-l);">AA-SA-2026-001</a>):</strong> in this demonstration contract the root stored beside the proof is not covered by it, so the anchor is not an attestation of that root.</p>
     <div style="font-family:'Space Mono',monospace;font-size:0.72rem;line-height:1.9;">
       <span style="color:var(--muted);">Ethereum&nbsp;mainnet</span>&nbsp;
-      <a href="https://etherscan.io/address/0xb64e248338E90290B3188d2c44A8e327a646Ab01" target="_blank" style="color:var(--violet-l);">verifier 0xb64e24…46Ab01 ↗</a>
+      <a href="https://etherscan.io/address/0xb64e248338E90290B3188d2c44A8e327a646Ab01" target="_blank" style="color:var(--violet-l);">AttestationVerifier 0xb64e24…46Ab01 ↗</a>
       &nbsp;·&nbsp;
-      <a href="https://etherscan.io/tx/0x7273f74db58bd8e2311cb78fe603efc826bcdb8409c6221e8112cf155d8ca731" target="_blank" style="color:var(--violet-l);">verified-anchor tx 0x7273f7…ca731 ↗</a>
+      <a href="https://etherscan.io/tx/0x7273f74db58bd8e2311cb78fe603efc826bcdb8409c6221e8112cf155d8ca731" target="_blank" style="color:var(--violet-l);">proof-verification tx 0x7273f7…ca731 (root unattested) ↗</a>
       <br>
       <span style="color:var(--muted);">Ethereum&nbsp;Sepolia</span>&nbsp;
-      <a href="https://sepolia.etherscan.io/address/0x311612c4E2D7E93CF5d80C0138B55C8A723B95ef" target="_blank" style="color:var(--violet-l);">verifier 0x311612…95ef ↗</a>
+      <a href="https://sepolia.etherscan.io/address/0x311612c4E2D7E93CF5d80C0138B55C8A723B95ef" target="_blank" style="color:var(--violet-l);">AttestationVerifier 0x311612…95ef ↗</a>
       &nbsp;·&nbsp;
-      <a href="https://sepolia.etherscan.io/tx/0x57dc3614ccb0fd882ce66d4c060345804ec56c686c1eee131ea68ce62eecd76c" target="_blank" style="color:var(--violet-l);">verified-anchor tx 0x57dc36…d76c ↗</a>
+      <a href="https://sepolia.etherscan.io/tx/0x57dc3614ccb0fd882ce66d4c060345804ec56c686c1eee131ea68ce62eecd76c" target="_blank" style="color:var(--violet-l);">proof-verification tx 0x57dc36…d76c (root unattested) ↗</a>
     </div>
     <p class="section-body" style="margin-top:0.8rem; margin-bottom:0; max-width:720px; font-size:0.92rem;">Beyond on-chain proofs, the <strong>agentic delegation chain is itself provable in zero-knowledge</strong>: a Groth16 proof that every hidden hop carries a <strong>registered issuer's signature over its scope</strong>, verified in-circuit (Baby Jubjub EdDSA), so an AI agent proves its authority chain is valid without revealing the intermediate scopes.</p>
     <p class="section-body" style="margin-top:0.8rem; margin-bottom:0; max-width:720px; font-size:0.92rem;">The same primitive gates <strong>real-world-asset compliance</strong>: a permissioned, ERC-3643-aligned token whose transfers succeed only between holders who proved eligibility in zero knowledge, with <strong>no PII on-chain</strong>. Eligibility is bound to the holder's address and to a <strong>trusted claim issuer's signature verified in-circuit</strong> (the ERC-3643 trusted-issuer role, made privacy-preserving), so <strong>a stolen proof replayed from another address is rejected on-chain (<code>ProofInvalid</code>)</strong>, demonstrated end-to-end on Ethereum Sepolia.</p>
@@ -1904,10 +1904,10 @@ border-radius:0 8px 8px 0;padding:11px 14px;line-height:1.55;}
     <div class="milestone">
       <div class="ms-id" style="font-size:0.72rem;">L1</div>
       <div class="ms-body">
-        <strong>Ethereum mainnet</strong>: the on-chain ZK verifier live on L1: a real selective-disclosure proof verified and the token-derived context hash anchored (tx status 1), a genuine mainnet footprint<br>
-        <a href="https://etherscan.io/tx/0x7273f74db58bd8e2311cb78fe603efc826bcdb8409c6221e8112cf155d8ca731" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--violet-l);">verified-anchor tx 0x7273f7…ca731 ↗</a>
+        <strong>Ethereum mainnet</strong>: the on-chain ZK verifier live on L1: a real selective-disclosure proof verified (tx status 1), a genuine mainnet footprint. The root stored with it is a conformance-vector context hash that the proof does not cover; it is unattested (AA-SA-2026-001)<br>
+        <a href="https://etherscan.io/tx/0x7273f74db58bd8e2311cb78fe603efc826bcdb8409c6221e8112cf155d8ca731" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--violet-l);">proof-verification tx 0x7273f7…ca731 ↗</a>
         &nbsp;·&nbsp;
-        <a href="https://etherscan.io/address/0xb64e248338E90290B3188d2c44A8e327a646Ab01" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--violet-l);">verifier 0xb64e24…46Ab01 ↗</a>
+        <a href="https://etherscan.io/address/0xb64e248338E90290B3188d2c44A8e327a646Ab01" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--violet-l);">AttestationVerifier 0xb64e24…46Ab01 ↗</a>
       </div>
     </div>
     <div class="milestone">
@@ -1929,8 +1929,8 @@ border-radius:0 8px 8px 0;padding:11px 14px;line-height:1.55;}
     <div class="milestone">
       <div class="ms-id" style="font-size:0.72rem;">ARB</div>
       <div class="ms-body">
-        <strong>Arbitrum Sepolia</strong>: attestation-anchor + the on-chain ZK verifier, live (same Solidity as Ethereum, a second L2)<br>
-        <a href="https://sepolia.arbiscan.io/address/0x349edc056b6A3809a5B7FCFC8f260539aB0e13D8" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--violet-l);">verifier 0x349edc…13D8 ↗</a>
+        <strong>Arbitrum Sepolia</strong>: attestation-anchor + the on-chain ZK verifier, live (same Solidity as Ethereum, a second L2; its proof-gated anchor's root is unattested, AA-SA-2026-001)<br>
+        <a href="https://sepolia.arbiscan.io/address/0x349edc056b6A3809a5B7FCFC8f260539aB0e13D8" target="_blank" style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--violet-l);">AttestationVerifier 0x349edc…13D8 ↗</a>
       </div>
     </div>
     <div class="milestone">
@@ -1976,7 +1976,7 @@ border-radius:0 8px 8px 0;padding:11px 14px;line-height:1.55;}
       </div>
     </div>
   </div>
-  <p class="section-body" style="margin-top:1.4rem; font-size:0.88rem; color:var(--muted); max-width:760px;">These footprints demonstrate three distinct on-chain capabilities, not one: attestation <strong>anchoring</strong> per chain; <strong>on-chain ZK verification</strong> of a selective-disclosure proof (live on Ethereum mainnet); and <strong>compliance-gated RWA transfers</strong>: a replay-safe, issuer-bound eligibility gate proven end-to-end on Sepolia. Broader mainnet anchoring and chain-native compliance bindings (for example, complementing confidential-transfer standards with the cross-VASP Travel Rule) are per-chain integration work.</p>
+  <p class="section-body" style="margin-top:1.4rem; font-size:0.88rem; color:var(--muted); max-width:760px;">These footprints demonstrate three distinct on-chain capabilities, not one: attestation <strong>anchoring</strong> per chain; <strong>on-chain ZK verification</strong> of a selective-disclosure proof (live on Ethereum mainnet; the root stored beside it is unattested, AA-SA-2026-001); and <strong>compliance-gated RWA transfers</strong>: a replay-safe, issuer-bound eligibility gate proven end-to-end on Sepolia. Broader mainnet anchoring and chain-native compliance bindings (for example, complementing confidential-transfer standards with the cross-VASP Travel Rule) are per-chain integration work.</p>
 </div>
   </div>
 </section>
