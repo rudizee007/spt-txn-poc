@@ -13,7 +13,7 @@ and [BUILD-JOURNAL.md](BUILD-JOURNAL.md) (how we got here).
 | Agentic delegation (CT→CT, N-hop, revocation cascade) | `internal/cttoken`, `internal/verifier`, `cmd/agentdemo` | POC-tested |
 | Agentic ZK chain proof (`ChainCircuit`) + verifier seam | `internal/zkproof`, `internal/verifier` (`step6ChainZK`) | built + tested + benchmarked + token-bound |
 | ZK predicates (commitment, threshold, VASP) | `internal/zkproof`, `internal/zkhash` (Poseidon2/BN254) | tested |
-| On-chain ZK verifier (Solidity) | `solidity/src/{Groth16Verifier,AttestationVerifier}.sol`, `cmd/zk-export-solidity`, `cmd/zk-solcalldata` | live on 2 L2s |
+| On-chain ZK verifier (Solidity) | `solidity/src/{Groth16Verifier,AttestationVerifier}.sol`, `cmd/zk-export-solidity`, `cmd/zk-solcalldata` | proof verification live; anchored root unattested (AA-SA-2026-001); live on 2 L2s |
 | Scoped-disclosure SDK + schema | `internal/disclosure`, `docs/DISCLOSURE-SCHEMA.md` | built + tested |
 | Travel Rule (IVMS101 + SD-JWT + ZK) | `internal/travelrule`, `internal/sdjwt`, `internal/trp`, `internal/ivms101`, `cmd/tr-svc` | live (2-party) |
 | Ledger adapters (15 chains) | `internal/ledger` | tested |
@@ -41,9 +41,9 @@ EVM L2.
 |---|---|---|---|
 | Ethereum Sepolia | AttestationAnchor | `0x3fC3bE148c4902C21dfaf4ccff1E0c99d6F57089` | real token-derived root |
 | Ethereum Sepolia | Groth16Verifier | `0x8032A63cA0f19cA5Ce81f479d0c29213C6640a69` | ZK verifier |
-| Ethereum Sepolia | AttestationVerifier | `0x311612c4E2D7E93CF5d80C0138B55C8A723B95ef` | ZK-gated anchor |
+| Ethereum Sepolia | AttestationVerifier | `0x311612c4E2D7E93CF5d80C0138B55C8A723B95ef` | proof-gated anchor; **root unattested (AA-SA-2026-001)** |
 | Arbitrum Sepolia | Groth16Verifier | `0x805d8Cd70ab6aA00bFD5956DA65062aC7Fb689fD` | ZK verifier |
-| Arbitrum Sepolia | AttestationVerifier | `0x349edc056b6A3809a5B7FCFC8f260539aB0e13D8` | ZK-gated anchor |
+| Arbitrum Sepolia | AttestationVerifier | `0x349edc056b6A3809a5B7FCFC8f260539aB0e13D8` | proof-gated anchor; **root unattested (AA-SA-2026-001)** |
 | Arbitrum Sepolia | AttestationAnchor | `0x07229AdF304d557e8D4a02B2a5ED92C13907Dc3d` | plain anchor |
 | Starknet Sepolia | attestation_anchor (Cairo) | `0x0620fe8ccb9c19fe9acce44dccc6a6a3d851974dcd97f05949982453de853de1` | real token-derived root |
 | Aptos testnet | attestation_anchor (Move) | `0x0b1f35b54e92d49d21d1badca271b9ab5686f22f82d6f88c6731cac20cbe0aa2` | real token-derived root |
@@ -52,17 +52,18 @@ EVM L2.
 | Hedera testnet | `did:hedera` DID document (HCS) | `0.0.9357387` | issuer DID + bound humanAnchor; keyless mirror-node resolve; milestone A2 |
 | Sui testnet | attestation_anchor (Move) | pkg `0xb816f6…e4ec`, shared AnchorBook `0xa21fa5…6c8c` | real token-derived ctx hash `624ee0…97da` anchored (tx `3PW4WA…b3RY`); append-only shared-object anchor |
 | BSC testnet (97) | Groth16Verifier | `0x0637d7c0188438f152582Cfeb5A4291576785721` | ZK verifier |
-| BSC testnet (97) | AttestationVerifier | `0x95AdE1083107ceeE9110235D928473907a217664` | ZK-gated anchor; **ZK-verified anchor tx `0xf62eb9bc9174e0c5eac1f91315b231ea96493162fe0f7bce88ab61ffbe7e9102`**, block 116431949, ~316k gas (BN254 pairing) |
+| BSC testnet (97) | AttestationVerifier | `0x95AdE1083107ceeE9110235D928473907a217664` | proof-gated anchor; **root unattested (AA-SA-2026-001)**; **proof-verification tx `0xf62eb9bc9174e0c5eac1f91315b231ea96493162fe0f7bce88ab61ffbe7e9102`**, block 116431949, ~316k gas (BN254 pairing) |
 | BSC testnet (97) | AttestationAnchor | `0xdD7590197459adA2F0a81Dbbcc97ed834A5AfBEe` | plain anchor; tx `0x4dd20aad00ee139b2c2b113f6237165e8742f471776ff7267ee423df10eb5926`, block 116431651 |
 | X Layer testnet (1952) | Groth16Verifier (re-keyed) | `0x31457D719B86B076c9Ea4cA2c5af93d960B2A968` | current VK; supersedes `0xd2bBB93C…1DBDA7` (stale Jun-27 VK) |
-| X Layer testnet (1952) | AttestationVerifier (re-keyed) | `0x2A2e4F42C10dd2e22307Ea5418c045DafF5C7916` | ZK-gated anchor; supersedes `0x9181A846…6E27Dc` |
+| X Layer testnet (1952) | AttestationVerifier (re-keyed) | `0x2A2e4F42C10dd2e22307Ea5418c045DafF5C7916` | proof-gated anchor; **root unattested (AA-SA-2026-001)**; supersedes `0x9181A846…6E27Dc` (same limitation) |
 | X Layer testnet (1952) | AttestationAnchor | `0x9B81ca5a149708833Ea426b8c5bDb08E56cBC890` | plain anchor; ctx hash `0x53daf105…3a56`, tx `0xc5b88a9b326898c28292aa3f75c95f2be1902a7bfe38a86b30d6ff99b6f28339`, block 34370495 |
 | Morph Hoodi (2910) | Groth16Verifier | `0x252f72F5Db3351180c21c857959994A113110d18` | ZK verifier (old Jun-27 VK — see the note below) |
-| Morph Hoodi (2910) | AttestationVerifier | `0xFb58A234940025f764f06cdC5D6B441D63268808` | ZK-gated anchor |
+| Morph Hoodi (2910) | AttestationVerifier | `0xFb58A234940025f764f06cdC5D6B441D63268808` | proof-gated anchor; **root unattested (AA-SA-2026-001)** |
 | Morph Hoodi (2910) | AttestationAnchor | `0x1656DA9E3e0967d95485D66C44fAB21F19a4DE5E` | plain anchor; ctx hash `0x871743d3…8610`, tx `0x8eb96d4e4067567e8c218fef3f3ecc8b5f7ae462c3ff38500fe5e0e113fe3aba`, block 6534262 |
 
-The on-chain ZK verifiers verify a threshold selective-disclosure proof on-chain
-and record the root only if it checks out; a tampered proof reverts. Proven this
+The on-chain ZK verifiers verify a threshold selective-disclosure proof on-chain;
+a tampered proof reverts. The root stored by `AttestationVerifier` is not bound to
+the proof, so it is unattested (AA-SA-2026-001). Proof verification was demonstrated this
 way on **Ethereum Sepolia** (tx `0x57dc36…d76c`), **Arbitrum Sepolia** (tx
 `0xd099c8…a325`), **BSC testnet** (tx `0xf62eb9bc…9102`) and **X Layer testnet**.
 
@@ -84,12 +85,15 @@ also live — a real context hash anchored into a shared `AnchorBook` object. Al
 *anchor* footprints above are **testnet**.
 
 **Ethereum MAINNET (2026-07-08).** The Groth16 verifier is deployed and a real
-proof has been verified on-chain:
+proof has been verified on-chain. **Known limitation (AA-SA-2026-001).** The `AttestationVerifier` wrapper verifies the proof but stores a caller-supplied root that the proof does not cover. Its anchors therefore show that a threshold proof verified in that transaction; they do not attest the root stored with it. Treat every root in this contract as unattested.
+The root stored on mainnet is the context hash of a published conformance test
+vector; it is not covered by the proof.
 
 | What | Value |
 |---|---|
-| Verifier contract | `0xb64e248338E90290B3188d2c44A8e327a646Ab01` |
-| Verified-anchor tx | `0x7273f74db58bd8e2311cb78fe603efc826bcdb8409c6221e8112cf155d8ca731` |
+| AttestationVerifier (wrapper) | `0xb64e248338E90290B3188d2c44A8e327a646Ab01` |
+| Groth16Verifier | `0xf6d0053CE3DcC8A98ba01d02CD743b2A2903E589` |
+| Proof-verification tx (stored root unattested) | `0x7273f74db58bd8e2311cb78fe603efc826bcdb8409c6221e8112cf155d8ca731` |
 | Block / time | 25,489,362 · 2026-07-08T17:32:23Z |
 | Deployer | `0x946EC09E8d270f99CD2dCc96EE02cA0B559e0eD3` |
 | Gas used (verify+anchor) | 316,507 |

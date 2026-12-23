@@ -16,7 +16,8 @@ token; blockchain-agnostic (XRPL is the primary integration target).
 > **Status: working, internally security-reviewed reference implementation** — not externally
 > audited or certified, not a skeleton, and not yet production. Deployed and running on a hardened OpenBSD host with a
 > live two-party Travel Rule demo. Twenty chain adapters; attestation-anchor contracts
-> live on four public testnets, plus an **on-chain ZK verifier live on Ethereum mainnet** (and two L2 testnets); the
+> live on four public testnets, plus an **on-chain ZK proof verifier live on Ethereum mainnet** (and two L2 testnets;
+> its anchored roots are unattested, see the AA-SA-2026-001 limitation below); the
 > agentic delegation layer is **POC-built, tested, and now provable in zero
 > knowledge**. See [`docs/STATUS`](docs/STATUS.md) for the current-state map,
 > [`docs/RUNBOOK.md`](docs/RUNBOOK.md) to reproduce the deployments, and the roadmap
@@ -52,13 +53,13 @@ token; blockchain-agnostic (XRPL is the primary integration target).
   `internal/ledger`. Chains are integration targets, never dependencies.
 - **Live on-chain footprints** — attestation-anchor contracts on Ethereum Sepolia,
   Starknet Sepolia, Aptos testnet, and Arbitrum Sepolia (plus a Solana devnet memo
-  anchor), each holding a genuine token-derived `ContextHash` — plus a **ZK-verified
-  anchor on Ethereum mainnet**. `cairo/`, `move/`, `solidity/`, `cmd/anchor`.
+  anchor), each holding a genuine token-derived `ContextHash` — plus an **on-chain ZK
+  proof verification on Ethereum mainnet** (its stored root is unattested; AA-SA-2026-001). `cairo/`, `move/`, `solidity/`, `cmd/anchor`.
 - **On-chain ZK verification** — a gnark Groth16 verifier + `AttestationVerifier`
   wrapper verify a selective-disclosure proof (amount ≥ threshold, amount hidden)
-  **on-chain** and anchor only if it checks out — **live on Ethereum mainnet**
-  (`AttestationVerifier` `0xb64e2483…46Ab01`), plus Ethereum and Arbitrum Sepolia
-  testnets. `cmd/zk-export-solidity`, `cmd/zk-solcalldata`, `solidity/src/`.
+  **on-chain** — **live on Ethereum mainnet** (`AttestationVerifier`
+  `0xb64e2483…46Ab01`), plus Ethereum and Arbitrum Sepolia testnets.
+  **Known limitation (AA-SA-2026-001).** The `AttestationVerifier` wrapper verifies the proof but stores a caller-supplied root that the proof does not cover. Its anchors therefore show that a threshold proof verified in that transaction; they do not attest the root stored with it. Treat every root in these contracts as unattested. Advisory: https://foss.violetskysecurity.com/advisories/AA-SA-2026-001.txt. `cmd/zk-export-solidity`, `cmd/zk-solcalldata`, `solidity/src/`.
 - **Compliance-gated RWA token (ERC-3643-aligned, ZK)** — a permissioned
   real-world-asset token whose transfers succeed **only between holders who proved
   eligibility in zero knowledge** — no PII on-chain, just a boolean set by a verified
