@@ -33,7 +33,7 @@ Expect green:
 ## 1. Generate ONLY the two new circuits' keys
 
 Do **not** regenerate the existing keys — that would invalidate the deployed
-mainnet AttestationVerifier and the V1 Sepolia verifier. The `-only` flag adds the
+mainnet Groth16Verifier (called by `AttestationVerifier`) and the V1 Sepolia verifier. The `-only` flag adds the
 new circuits and leaves the pinned keys untouched:
 
 ```sh
@@ -146,4 +146,4 @@ V1 proved the on-chain gating mechanism but the proof was **not bound to
 public input (anti-replay); V2 Tier 2 additionally requires an issuer signature
 over that address (non-transferable, vetted). The general-purpose `threshold` and
 `vasp` circuits are **unchanged**, so the Travel-Rule services and the deployed
-mainnet AttestationVerifier are unaffected.
+mainnet Groth16Verifier are unaffected.

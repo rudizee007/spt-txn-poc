@@ -104,8 +104,9 @@ demo runs client-side in the browser.
 
 Each holds a real token-derived hash; verify without keys or cost:
 
-- **Ethereum Sepolia** anchor `0x3fC3bE…57089`; **on-chain ZK verifier**
-  `0x311612…95ef` (a tampered proof reverts). Also live on **Arbitrum Sepolia**.
+- **Ethereum Sepolia** anchor `0x3fC3bE…57089`; **on-chain ZK proof verification** via
+  `AttestationVerifier` `0x311612…95ef` (a tampered proof reverts). Also live on **Arbitrum Sepolia**.
+  The root it stores is not bound to the proof and is unattested (AA-SA-2026-001).
 - **Starknet Sepolia** `0x0620fe…53de1` · **Aptos testnet** `0x0b1f35…0aa2`.
 - **Sui testnet** — Move anchor, shared `AnchorBook`
   `0xa21fa55d3babad018be0af72bf0b16d6617a1e8d33ab05222f1d4f08a38d6c8c`:

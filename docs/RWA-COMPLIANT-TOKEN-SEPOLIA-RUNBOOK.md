@@ -77,7 +77,9 @@ cd ..
 
 `zk-solcalldata` prints a real proof (amount ≥ threshold, amount hidden). We only need
 the **proof (bytes)** and the **commitment** from its output; the `-root`/`-addr` are for
-the unrelated `anchorVerified` command, so any dummy values are fine:
+the unrelated `anchorVerified` command, so any dummy values are fine. Do not run
+that printed `anchorVerified` command: it is suspended (AA-SA-2026-001), because the root
+it stores is not bound to the proof:
 
 ```sh
 go run ./cmd/zk-solcalldata -dir ./zk -amount 5000 -threshold 1000 \
