@@ -1,5 +1,10 @@
 # Ethereum Mainnet — on-chain ZK verifier + anchor (runbook)
 
+> **SUSPENDED (AA-SA-2026-001, P0).** Do not deploy `AttestationVerifier` or call `anchorVerified` for any purpose. The root it stores is not bound to the proof. Existing deployments are kept as historical records only. To demonstrate on-chain proof verification, call `verifyProof` on `Groth16Verifier` directly; that is not affected by this suspension.
+> This runbook is kept as the record of the 2026-07-08 deployment. Where it says the
+> contract "anchors the context hash on success", read: the proof is verified, and a
+> root the proof does not cover is stored beside it.
+
 Goal: deploy the SPT-Txn Groth16 verifier to **Ethereum mainnet** and run **one real
 on-chain ZK verification** (`AttestationVerifier.anchorVerified` verifies a threshold
 proof and anchors the context hash on success). This is a **one-time capability

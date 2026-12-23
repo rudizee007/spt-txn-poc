@@ -23,7 +23,7 @@
 
 The framework binds an authorization token to a specific ledger transaction via a canonical context hash. Supported ledgers: XRPL, Hedera, Solana, Stellar, Ethereum, Starknet, Aptos, Sui, Polkadot, XDC, Algorand, Arc (Circle), and EVM Layer-2 rollups (Arbitrum, Optimism, Base, BSC, Morph, X Layer).
 
-Four footprints reach mainnet: Ethereum (on-chain ZK verification and anchoring), XRPL (the complete x402 loop: authorize, settle, verify), Arc (a USDC payment checked against its authorization before signing, plus checkpoints of the signed decision log), and Algorand (a paid x402 verification service at https://foss.violetskysecurity.com/x402, first mainnet payment 30 September 2026). Every other footprint is a test network.
+Four footprints reach mainnet: Ethereum (on-chain ZK verification of a threshold proof, a demonstration; the root stored beside it is not bound to the proof and is unattested; advisory AA-SA-2026-001: https://foss.violetskysecurity.com/advisories/AA-SA-2026-001.txt), XRPL (the complete x402 loop: authorize, settle, verify), Arc (a USDC payment checked against its authorization before signing, plus checkpoints of the signed decision log), and Algorand (a paid x402 verification service at https://foss.violetskysecurity.com/x402, first mainnet payment 30 September 2026). Every other footprint is a test network.
 
 ## Compliance evidence
 

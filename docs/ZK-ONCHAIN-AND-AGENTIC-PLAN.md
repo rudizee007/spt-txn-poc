@@ -9,6 +9,13 @@ run on a build host (the export and circuit work can't be done from CI alone).
 
 ## 1. On-chain ZK verifier (the ESP deliverable)
 
+> **SUSPENDED (AA-SA-2026-001, P0).** Do not deploy `AttestationVerifier` or call `anchorVerified` for any purpose. The root it stores is not bound to the proof. Existing deployments are kept as historical records only. To demonstrate on-chain proof verification, call `verifyProof` on `Groth16Verifier` directly; that is not affected by this suspension.
+
+> **Superseded in part (AA-SA-2026-001).** The goal "anchor the root only if the proof
+> checks out" gates the anchor on a proof but does not bind the root to it. The
+> on-chain proof verification described here is accurate; the anchored root is
+> unattested. Kept as the original plan.
+
 Goal: let an Ethereum / EVM L2 contract verify an SPT-Txn selective-disclosure
 proof **on-chain** — verify a predicate without seeing the data — then anchor the
 root only if the proof checks out.
