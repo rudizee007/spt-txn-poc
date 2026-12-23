@@ -22,7 +22,8 @@ unchanged; scope can only narrow.
   164 B). That last item closed the one honest gap (F1) the project had.
 - **On-chain ZK, live.** A gnark-exported Groth16 verifier verifies a
   selective-disclosure proof (amount ≥ threshold, amount hidden) **on Ethereum and
-  Arbitrum Sepolia** and anchors only if it checks out; a tampered proof reverts.
+  Arbitrum Sepolia**; a tampered proof reverts. The root that `AttestationVerifier`
+  stores beside it is not bound to the proof and is unattested (AA-SA-2026-001).
 - **Live Travel Rule.** IVMS101 + selective-disclosure SD-JWT + the ZK predicates,
   carried over OpenVASP TRP between **two separate VASP services** (originator
   proves; beneficiary verifies with the verifying key only). Cleartext refused.

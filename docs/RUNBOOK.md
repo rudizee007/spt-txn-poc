@@ -25,6 +25,8 @@ Move `hex:`, Solana memo).
 
 ## 3. Deploy the anchor + ZK verifier to an EVM chain (Foundry)
 
+> **SUSPENDED (AA-SA-2026-001, P0).** Do not deploy `AttestationVerifier` or call `anchorVerified` for any purpose. The root it stores is not bound to the proof. Existing deployments are kept as historical records only. To demonstrate on-chain proof verification, call `verifyProof` on `Groth16Verifier` directly; that is not affected by this suspension.
+
 ```
 cd solidity && forge build
 export RPC=<CHAIN_RPC>          # e.g. https://sepolia-rollup.arbitrum.io/rpc
@@ -56,6 +58,8 @@ Exports from the PINNED vk so the on-chain verifier matches the prover's key. Th
 generated `verifyProof(bytes proof, uint256[2] input)` reverts on an invalid proof.
 
 ## 5. Prove a ZK predicate on-chain
+
+> **SUSPENDED (AA-SA-2026-001, P0).** Do not deploy `AttestationVerifier` or call `anchorVerified` for any purpose. The root it stores is not bound to the proof. Existing deployments are kept as historical records only. To demonstrate on-chain proof verification, call `verifyProof` on `Groth16Verifier` directly; that is not affected by this suspension.
 
 ```
 export ADDR=<ATTESTATIONVERIFIER_ADDR>
@@ -195,6 +199,6 @@ Then record the address in `docs/STATUS.md` (Live on-chain footprints).
 - The append-only anchor is open by design (finding F2): fine for a single
   footprint, but a production mainnet deployment should add access control or an
   anti-spam fee first.
-- The on-chain **ZK verifier** (`Groth16Verifier` + `AttestationVerifier`) is
-  heavier gas; deploy it to mainnet only if you specifically want a mainnet ZK
-  demo — the plain anchor is enough for a footprint.
+- The on-chain **ZK verifier** is heavier gas. `AttestationVerifier` is suspended
+  (AA-SA-2026-001): do not deploy it. If a mainnet ZK demo is wanted, deploy only
+  `Groth16Verifier` — the plain anchor is enough for a footprint.
