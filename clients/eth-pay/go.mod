@@ -10,7 +10,7 @@ module github.com/rudizee007/spt-txn-poc/clients/eth-pay
 
 go 1.26.6
 
-require github.com/ethereum/go-ethereum v1.17.11
+require github.com/ethereum/go-ethereum v1.17.12
 
 require (
 	github.com/0xPolygonHermez/zisk/ziskasm/lang/go v0.0.0-20261103142117-f557332704da // indirect
